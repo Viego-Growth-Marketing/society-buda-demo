@@ -1,0 +1,40 @@
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Alata"; src: url("assets/fonts/alata.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100dvh; font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.app { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 28px 28px 30px; text-decoration: none; overflow: hidden; }
+.app:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; }
+.logo { width: 52px; height: 56px; background: currentColor; -webkit-mask: var(--logo) left center / contain no-repeat; mask: var(--logo) left center / contain no-repeat; }
+.nombre { margin: 0; line-height: 1; }
+.quien { margin: 0; font-size: 16px; line-height: 1.4; }
+.abrir { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 22px; font-weight: 600; font-size: 16px; }
+.abrir svg { width: 18px; height: 18px; }
+
+.society { --logo: url("assets/society/monograma.png"); background: #000; color: #fff; padding-top: max(env(safe-area-inset-top), 28px); }
+.society::before { content: ""; position: absolute; inset: -40% -20% auto; height: 120%; background: radial-gradient(closest-side, rgba(255, 240, 205, 0.16), transparent); pointer-events: none; }
+.society .nombre { font-family: "Archivo"; font-stretch: 125%; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; }
+.society .quien { color: rgba(255, 255, 255, 0.72); }
+.society .abrir { border-radius: 4px; background: #fff; color: #000; }
+
+.buda { --logo: url("assets/buda/b.png"); background: #f4ece2; color: #404040; padding-bottom: max(env(safe-area-inset-bottom), 30px); }
+.buda .logo { color: #7a90a8; height: 60px; }
+.buda .nombre { font-family: "Alata"; font-weight: 400; font-size: 40px; letter-spacing: -0.01em; }
+.buda .quien { color: #6b6259; }
+.buda .abrir { border-radius: 999px; background: #5b6f87; color: #fff; }
+
+.nota { margin: 0; padding: 14px 28px; background: #1b1b1b; color: rgba(255, 255, 255, 0.82); font-size: 14px; line-height: 1.45; }
+.nota strong { color: #fff; font-weight: 600; }
+.pie { margin: 0; padding: 0 28px max(env(safe-area-inset-bottom), 16px); background: #f4ece2; color: #6b6259; font-size: 13px; }
+
+@media (min-width: 820px) {
+  body { flex-direction: row; flex-wrap: wrap; }
+  .app { flex: 1 1 50%; min-height: calc(100dvh - 52px); padding: 56px; }
+  .nota { order: 3; flex: 1 1 100%; padding: 16px 56px; }
+  .pie { display: none; }
+  .society .nombre { font-size: 46px; }
+  .buda .nombre { font-size: 54px; }
+}

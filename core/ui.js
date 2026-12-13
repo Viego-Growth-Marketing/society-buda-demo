@@ -198,8 +198,9 @@ export function crearApp(config) {
 
   function leerRuta() {
     const [rol, pantalla, ...resto] = location.hash.replace(/^#\/?/, "").split("/");
-    const r = config.roles[rol] ? rol : rolPorDefecto;
-    const p = config.pantallas[r][pantalla] ? pantalla : config.roles[r].tabs[0].id;
+    // Solo claves propias: «#/constructor/…» no debe encontrar nada heredado.
+    const r = Object.hasOwn(config.roles, rol) ? rol : rolPorDefecto;
+    const p = Object.hasOwn(config.pantallas[r], pantalla) ? pantalla : config.roles[r].tabs[0].id;
     return { rol: r, pantalla: p, param: rol === r && pantalla === p ? decodeURIComponent(resto.join("/")) : "", hash: "" };
   }
 
@@ -465,7 +466,8 @@ export function crearApp(config) {
     }
     const accion = e.target.closest("[data-accion]");
     if (accion) {
-      const fn = config.acciones?.[accion.dataset.accion] || acciones[accion.dataset.accion];
+      const nombre = accion.dataset.accion;
+      const fn = (config.acciones && Object.hasOwn(config.acciones, nombre) ? config.acciones[nombre] : null) || (Object.hasOwn(acciones, nombre) ? acciones[nombre] : null);
       fn?.(accion.dataset.valor, accion, app, e);
     }
   });
@@ -474,7 +476,7 @@ export function crearApp(config) {
 
   if (!location.hash) {
     const guardado = sessionStorage.getItem("rol");
-    if (guardado && config.roles[guardado]) history.replaceState(null, "", `#/${guardado}/${config.roles[guardado].tabs[0].id}`);
+    if (guardado && Object.hasOwn(config.roles, guardado)) history.replaceState(null, "", `#/${guardado}/${config.roles[guardado].tabs[0].id}`);
   }
   mostrar();
   addEventListener("hashchange", () => sessionStorage.setItem("rol", actual.rol));
