@@ -53,9 +53,9 @@ const HECHAS_MES = 3;
 
 const AVISOS = [
   { id: "navidad", titulo: "Horario de Navidad", resumen: "Cerramos el 25, el 1 y el 6. El resto, como siempre.", cuando: "Hace 2 h",
-    texto: ["En Navidad seguimos abiertas, salvo el 25 de diciembre y el 1 y el 6 de enero.", "Las reservas de esos días se han anulado solas y las clases han vuelto a vuestro bono."] },
+    texto: ["En Navidad seguimos abiertas, salvo el 25 de diciembre y el 1 y el 6 de enero.", "Si teníais reserva esos días, la hemos anulado y la clase ha vuelto a vuestro bono."] },
   { id: "wrapped", titulo: "Ya tienes tu 2026 en Buda", resumen: "Tus clases del año, tu hora y tu mejor racha.", cuando: "Ayer",
-    texto: ["Ya puedes ver tu resumen del año desde Inicio.", "Si te apetece, compártelo en Instagram. Si no, es solo para ti."] },
+    texto: ["Lo tienes en Inicio.", "Si te apetece, compártelo en Instagram."] },
   { id: "taller", titulo: "Taller de respiración el sábado 19", resumen: "De 12:00 a 13:30. Plazas limitadas.", cuando: "Hace 3 días",
     texto: ["El sábado 19 hacemos un taller de respiración con Carmen, de 12:00 a 13:30.", "Cuesta 15 € y se paga desde la app. Quedan pocas plazas."] },
   { id: "barre", titulo: "Nueva clase de Barre los sábados", resumen: "A las 11:00, con Noelia.", cuando: "Hace 1 semana",
@@ -194,12 +194,9 @@ function inicio(_p, app) {
             <span class="foto-sub">con ${proxima.profe} · ${DURACION} min</span>
           </span>
         </button>
-        <div class="botones mt-12">
-          <button class="boton" type="button" data-accion="calendarioClase" data-valor="${proxima.clave}">Al calendario</button>
-          <button class="boton" type="button" data-ir="/clienta/reservar">Reservar otra</button>
-        </div>`
+        <button class="boton ancho mt-12" type="button" data-accion="calendarioClase" data-valor="${proxima.clave}">${icono("calendarioMas")}Añadir al calendario</button>`
         : h`<button class="foto" type="button" style="background-image:url(${FOTO_CLASE})" data-ir="/clienta/reservar">
-          <span class="foto-texto"><span class="foto-titulo">¿Sudamos con estilo?</span><span class="foto-sub">Reserva tu próxima clase</span></span>
+          <span class="foto-texto"><span class="foto-titulo">Reserva tu próxima clase</span><span class="foto-sub">Barre, pilates y yoga, de lunes a sábado</span></span>
         </button>`}
     </div>
     ${c ? h`<div class="seccion"><div class="lista"><button class="fila" type="button" data-accion="verCita">
@@ -207,7 +204,7 @@ function inicio(_p, app) {
       <span class="fila-cuerpo"><span class="fila-titulo">${SERVICIOS.find((x) => x.id === c.servicio).nombre}</span><span class="fila-sub">${cuando(c.fecha)} · ${c.hora} · con ${PROFESIONALES[c.profesional].nombre}</span></span>
       ${icono("derecha")}</button></div></div>` : ""}
     <div class="seccion tarjeta">
-      <div class="fila-flex"><span class="fila-titulo">Tu ${b.plan.nombre.toLowerCase()} de ${fecha(hoy(), { month: "long" })}</span><button class="enlace" type="button" data-ir="/clienta/perfil">Cambiar</button></div>
+      <div class="fila-flex"><span class="fila-titulo">${b.plan.nombre} · ${fecha(hoy(), { month: "long" })}</span><button class="enlace" type="button" data-ir="/clienta/perfil">Cambiar</button></div>
       ${b.plan.clases > 50 ? h`<p class="mt-8 texto-2">Ilimitado: reserva todas las que quieras.</p>` : h`
         <div class="plan-cifras mt-8"><span class="cifra">${b.libres}</span><span class="texto-2">${b.libres === 1 ? "clase libre" : "clases libres"} de ${b.plan.clases}</span></div>
         <div class="progreso partido mt-12" role="img" aria-label="${b.hechas} hechas, ${b.reservadas} reservadas y ${b.libres} libres">${Array.from({ length: b.plan.clases }, (_, i) => h`<i class="${i < b.hechas ? "hecha" : i < b.hechas + b.reservadas ? "reservada" : ""}"></i>`)}</div>
@@ -224,7 +221,6 @@ function inicio(_p, app) {
     ${enDiciembre ? h`<div class="seccion">
       <button class="wrapped-tarjeta" type="button" data-accion="abrirResumen">
         <span class="marca"></span>
-        <small>Ya está aquí</small>
         <strong>Tu ${hoy().getFullYear()} en Buda</strong>
         <span class="ver">Verlo</span>
       </button>
@@ -270,7 +266,7 @@ function wellness(_p, app) {
     <h1 class="titulo-grande">Wellness</h1>
     <div class="seccion">
       <div class="foto" style="background-image:url(${FOTO_WELLNESS});min-height:200px" role="img" aria-label="Cabina de masajes de Buda Club">
-        <span class="foto-texto"><span class="foto-titulo">Tu rato, sin prisa</span><span class="foto-sub">Reservas y pagas aquí. Sin llamar.</span></span>
+        <span class="foto-texto"><span class="foto-titulo">Reserva tu cita</span><span class="foto-sub">Con Lucía o Sara, de lunes a sábado</span></span>
       </div>
     </div>
     ${c ? h`<div class="seccion">
@@ -316,7 +312,7 @@ function cita(id, app) {
     </div>
     <div class="seccion">
       <button class="boton ancho primario" type="button" data-accion="pagarCita" ${f.hora ? "" : h`disabled`}>${f.hora ? `Reservar y pagar ${euros(s.precio)}` : "Elige una hora"}</button>
-      <p class="nota mt-8">Si cancelas con 24 horas, te devolvemos el dinero.</p>
+      <p class="nota mt-8">Si cancelas con 24 horas de antelación, te devolvemos el dinero.</p>
     </div>`;
 }
 
@@ -389,12 +385,12 @@ function ranking(_p, app) {
 
 const capitalMes = () => { const m = fecha(hoy(), { month: "long" }); return m[0].toUpperCase() + m.slice(1); };
 
-/* Resumen del año: historias que se pasan tocando, y una imagen para compartir */
+/* Resumen del año: historias como las de Instagram y una imagen para compartir */
 const HISTORIAS = [
-  { fondo: "", previo: "Marta, tu año en Buda", enorme: "86", texto: "clases. Eso son 4.300 minutos sudando con estilo." },
-  { fondo: "crema", previo: "Tu clase", grande: "Pilates Mat Sculpt", texto: "34 veces. Irene ya te saluda por tu nombre." },
-  { fondo: "arena", previo: "Tu hora", enorme: "18:00", texto: "Lunes y miércoles, como un reloj." },
-  { fondo: "gris", previo: "Tu mejor racha", enorme: "11", texto: "semanas seguidas sin fallar. Ahora llevas 7." },
+  { fondo: "", previo: "Marta, tu año en Buda", enorme: "86", texto: "clases. Son 4.300 minutos sudando." },
+  { fondo: "crema", previo: "Tu clase", grande: "Pilates Mat Sculpt", texto: "34 veces este año, casi siempre con Irene." },
+  { fondo: "arena", previo: "Tu hora", enorme: "18:00", texto: "Sobre todo los lunes y los miércoles." },
+  { fondo: "gris", previo: "Tu mejor racha", enorme: "11", texto: "semanas seguidas sin faltar. Ahora llevas 7." },
   { fondo: "", final: true },
 ];
 
@@ -403,10 +399,10 @@ function wrapped(_p, app) {
   const x = HISTORIAS[n];
   const anio = hoy().getFullYear();
   return h`<div class="historia ${x.fondo}" role="dialog" aria-label="Tu ${anio} en Buda, ${n + 1} de ${HISTORIAS.length}">
-    <div class="historia-barras" aria-hidden="true">${HISTORIAS.map((_, i) => h`<i class="${i <= n ? "vista" : ""}"></i>`)}</div>
+    <div class="historia-barras" aria-hidden="true">${HISTORIAS.map((_, i) => h`<i class="${i < n ? "vista" : i === n ? "actual" : ""}"><b></b></i>`)}</div>
     <div class="historia-cabeza"><span class="marca"></span><button type="button" data-accion="cerrarHistoria" aria-label="Cerrar">${icono("x")}</button></div>
-    ${n > 0 ? h`<button class="historia-toque atras" type="button" data-accion="historia" data-valor="${n - 1}" aria-label="Anterior"></button>` : ""}
-    ${x.final ? "" : h`<button class="historia-toque adelante" type="button" data-accion="historia" data-valor="${n + 1}" aria-label="Siguiente"></button>`}
+    <button class="historia-toque atras" type="button" data-paso="-1" aria-label="Anterior"></button>
+    ${x.final ? "" : h`<button class="historia-toque adelante" type="button" data-paso="1" aria-label="Siguiente"></button>`}
     <div class="historia-cuerpo">
       ${x.final ? h`
         <small>Tu ${anio} en Buda</small>
@@ -423,8 +419,65 @@ function wrapped(_p, app) {
     ${x.final ? h`<div class="historia-pie">
       <button class="boton ancho claro" type="button" data-accion="compartirResumen">${icono("compartir")}Compartir en Instagram</button>
       <button class="boton ancho contorno" type="button" data-accion="guardarResumen" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff">${icono("descargar")}Guardar imagen</button>
-    </div>` : h`<p style="font-size:15px">Toca para seguir</p>`}
+    </div>` : ""}
   </div>`;
+}
+
+/* Como en Instagram: pasan solas, un toque a la derecha avanza y a la izquierda vuelve,
+   el dedo apoyado pausa y deslizar hacia abajo cierra. */
+function historias(app) {
+  const { raiz } = app;
+  const paso = (d) => {
+    const n = Math.max(0, app.estado.historia + d);
+    if (n >= HISTORIAS.length) return;
+    app.estado.historia = n;
+    app.refrescar();
+  };
+  const cerrar = () => app.ir("/clienta/inicio", { reemplazar: true });
+  let dedo = null;
+  raiz.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest(".historia");
+    if (!el || !e.isPrimary || e.target.closest("button:not(.historia-toque)")) return;
+    el.setPointerCapture(e.pointerId);
+    el.classList.add("pausada");
+    dedo = { el, x: e.clientX, y: e.clientY, t: e.timeStamp };
+  });
+  raiz.addEventListener("pointermove", (e) => {
+    if (!dedo) return;
+    const dy = Math.max(0, e.clientY - dedo.y);
+    dedo.el.style.transition = "none";
+    dedo.el.style.transform = dy ? `translateY(${dy}px) scale(${1 - Math.min(dy, 400) / 2000})` : "";
+  });
+  const soltar = (e) => {
+    if (!dedo) return;
+    const { el, x, y, t } = dedo;
+    dedo = null;
+    const dx = e.clientX - x;
+    const dy = e.clientY - y;
+    if (e.type === "pointerup" && dy > 100) return cerrar();
+    el.style.transition = "transform 0.2s ease-out";
+    el.style.transform = "";
+    el.classList.remove("pausada");
+    if (e.type === "pointerup" && Math.hypot(dx, dy) < 10 && e.timeStamp - t < 300) {
+      const r = el.getBoundingClientRect();
+      paso(e.clientX < r.left + r.width / 3 ? -1 : 1);
+    }
+  };
+  raiz.addEventListener("pointerup", soltar);
+  raiz.addEventListener("pointercancel", soltar);
+  // Con teclado o lector de pantalla se usan los botones de los lados (el toque ya lo resuelve soltar).
+  raiz.addEventListener("click", (e) => {
+    const b = e.target.closest(".historia-toque");
+    if (b && e.detail === 0) paso(Number(b.dataset.paso));
+  });
+  raiz.addEventListener("animationend", (e) => { if (e.target.matches(".historia .actual b")) paso(1); });
+  addEventListener("keydown", (e) => {
+    if (!raiz.querySelector(".historia")) return;
+    if (e.key === "ArrowRight") paso(1);
+    else if (e.key === "ArrowLeft") paso(-1);
+    else if (e.key === "Escape") cerrar();
+  });
+  document.addEventListener("visibilitychange", () => raiz.querySelector(".historia")?.classList.toggle("pausada", document.hidden));
 }
 
 async function imagenResumen() {
@@ -455,7 +508,7 @@ async function imagenResumen() {
   g.font = "800 260px Inter";
   g.fillText("86", 76, 600);
   g.font = "600 42px Inter";
-  g.fillText("clases · 4.300 minutos sudando con estilo", 90, 690);
+  g.fillText("clases · 4.300 minutos", 90, 690);
   const datos = [["Mi clase", "Pilates Mat Sculpt"], ["Mi hora", "18:00"], ["Mejor racha", "11 semanas"], ["Ranking", "4ª del club"]];
   datos.forEach(([k, v], i) => {
     const y = 880 + i * 170;
@@ -482,7 +535,7 @@ function perfil(_p, app) {
       <div class="lista mt-12">
         <div class="fila"><span class="fila-icono">${icono("estrella")}</span>
           <span class="fila-cuerpo"><span class="fila-titulo">${b.plan.nombre} · ${euros(b.plan.precio)} al mes</span><span class="fila-sub">${app.estado.pausaEnero ? "Enero en pausa: no se cobra" : sig ? `Desde enero, ${sig.nombre} · ${euros(sig.precio)}` : `${b.plan.detalle} · se renueva el día 1`}</span></span></div>
-        <button class="fila" type="button" data-accion="cambiarPlan"><span class="fila-icono">${icono("cambiar")}</span><span class="fila-cuerpo"><span class="fila-titulo">Cambiar o pausar el plan</span><span class="fila-sub">Sin llamar ni pasar por recepción</span></span>${icono("derecha")}</button>
+        <button class="fila" type="button" data-accion="cambiarPlan"><span class="fila-icono">${icono("cambiar")}</span><span class="fila-cuerpo"><span class="fila-titulo">Cambiar o pausar el plan</span></span>${icono("derecha")}</button>
       </div>
     </div>
     <div class="seccion">
@@ -742,14 +795,14 @@ const acciones = {
       <p class="nota">${fechaLarga(c.fecha)} · ${c.hora} · ${s.min} min · con ${PROFESIONALES[c.profesional].nombre} en la ${PROFESIONALES[c.profesional].cabina.toLowerCase()}</p>
       <button class="boton ancho mt-24" type="button" data-accion="calendarioCita">${icono("calendarioMas")}Añadir al calendario</button>
       <button class="boton ancho peligro mt-8" type="button" data-accion="cancelarCita">Cancelar cita</button>
-      <p class="nota mt-8">Si cancelas con 24 horas, te devolvemos ${euros(s.precio)} a tu forma de pago.</p>`);
+      <p class="nota mt-8">Si cancelas con 24 horas de antelación, te devolvemos los ${euros(s.precio)}.</p>`);
   },
   cancelarCita: (_v, _el, app) => {
     app.estado.cita = null;
     app.estado.formCita.servicio = null;
     app.cerrarHoja();
     app.refrescar();
-    app.toast("Cita cancelada. Te devolvemos el dinero en 3 a 5 días.");
+    app.toast("Cita cancelada. Te devolvemos el dinero.");
   },
   vistaRanking: (v, _el, app) => { app.estado.vistaRanking = v; app.refrescar(); },
   rankingVisible: (_v, el, app) => {
@@ -770,7 +823,6 @@ const acciones = {
     app.toast(`Ahora eres «${v}».`);
   },
   abrirResumen: (_v, _el, app) => { app.estado.historia = 0; app.ir("/clienta/wrapped"); },
-  historia: (v, _el, app) => { app.estado.historia = Number(v); app.refrescar(); },
   cerrarHistoria: (_v, _el, app) => app.ir("/clienta/inicio", { reemplazar: true }),
   compartirResumen: async (_v, _el, app) => {
     const blob = await imagenResumen();
@@ -821,9 +873,9 @@ const acciones = {
     app.toast("Perdonada: la clase vuelve a su bono.");
   },
   verCaducan: (_v, _el, app) => app.hoja(h`<h2>Bonos con clases sin usar</h2>
-    <p class="nota">Caducan a fin de mes. Un aviso a tiempo y las aprovechan.</p>
+    <p class="nota">Caducan a fin de mes. Puedes recordárselo con un aviso.</p>
     <div class="lista mt-16">${CADUCAN.map((x) => h`<div class="fila"><span class="avatar">${iniciales(x.nombre)}</span><span class="fila-cuerpo"><span class="fila-titulo">${x.nombre}</span></span><span class="fila-fin">${x.quedan} ${x.quedan === 1 ? "clase" : "clases"}</span></div>`)}</div>
-    <button class="boton ancho primario mt-24" type="button" data-accion="avisarCaducan" ${app.estado.avisadasCaducan ? h`disabled` : ""}>${app.estado.avisadasCaducan ? "Avisadas" : "Avisarles dentro de la app"}</button>`),
+    <button class="boton ancho primario mt-24" type="button" data-accion="avisarCaducan" ${app.estado.avisadasCaducan ? h`disabled` : ""}>${app.estado.avisadasCaducan ? "Avisadas" : "Enviarles un aviso"}</button>`),
   avisarCaducan: (_v, _el, app) => {
     app.estado.avisadasCaducan = true;
     app.cerrarHoja();
@@ -844,7 +896,7 @@ const acciones = {
 
 function hojaNoVinieron(app) {
   return h`<h2>No vinieron ${textoDiaFaltas}</h2>
-    <p class="nota">Reservaron y no avisaron. Según tu norma, la clase se descuenta del bono. Si hubo un motivo, perdónala.</p>
+    <p class="nota">Reservaron y no avisaron, así que la clase se descuenta del bono. Si hubo un motivo, perdónala.</p>
     <div class="lista mt-16">${NO_VINIERON.map((x) => h`<div class="fila">
       <span class="avatar">${iniciales(x.nombre)}</span>
       <span class="fila-cuerpo"><span class="fila-titulo">${x.nombre}</span><span class="fila-sub">${x.clase}</span></span>
@@ -954,7 +1006,7 @@ const estado = {
   primeroEnEspera: "Nuria Castro",
 };
 
-crearApp({
+historias(crearApp({
   negocio: { nombre: "Buda Club", direccion: "C/ Joaquina Santander, 46" },
   roles: {
     clienta: {
@@ -996,4 +1048,4 @@ crearApp({
   },
   acciones,
   estado,
-});
+}));

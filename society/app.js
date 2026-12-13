@@ -31,7 +31,7 @@ const CLASES = [
 
 const HIJAS = [
   { id: "vega", nombre: "Vega", completo: "Vega Martín", clases: ["hhk"], cuota: 45, resumen: "Hip Hop Kids · lunes y miércoles", asistencia: [22, 24] },
-  { id: "lola", nombre: "Lola", completo: "Lola Martín", clases: ["teens", "contemp"], cuota: 55, resumen: "Urban Teens y Contemporáneo · 3 días", asistencia: [35, 40] },
+  { id: "lola", nombre: "Lola", completo: "Lola Martín", clases: ["teens", "contemp"], cuota: 55, resumen: "Urban Teens y Contemporáneo · 3\u00a0días", asistencia: [35, 40] },
 ];
 const CUOTA = (HIJAS[0].cuota + HIJAS[1].cuota) * 0.9;
 const PROFE = "Dani";
@@ -341,7 +341,7 @@ function perfilFamilia(_p, app) {
         </button>
         ${app.estado.eneroPagado ? "" : h`<button class="fila" type="button" data-accion="adelantarEnero">
           <span class="fila-icono">${icono("calendarioMas")}</span>
-          <span class="fila-cuerpo"><span class="fila-titulo">Pagar enero ahora</span><span class="fila-sub">Y te olvidas hasta febrero</span></span>
+          <span class="fila-cuerpo"><span class="fila-titulo">Pagar enero ahora</span><span class="fila-sub">Se cobra hoy en vez del día 1</span></span>
           ${icono("derecha")}
         </button>`}
       </div>
@@ -427,8 +427,8 @@ function hoyDireccion(_p, app) {
       <h2 class="seccion-titulo">Para hoy</h2>
       <div class="lista mt-12">
         ${r.n.devuelto ? h`<button class="fila" type="button" data-accion="irDevueltos"><span class="fila-icono error">${icono("alerta")}</span><span class="fila-cuerpo"><span class="fila-titulo">${r.n.devuelto} ${r.n.devuelto === 1 ? "recibo devuelto" : "recibos devueltos"}</span><span class="fila-sub">${euros(r.devuelto)} que el banco no ha pagado</span></span>${icono("derecha")}</button>` : ""}
-        ${ensayo && ensayo.total > ensayo.leidos ? h`<button class="fila" type="button" data-ir="aviso-admin/ensayo"><span class="fila-icono aviso">${icono("ojo")}</span><span class="fila-cuerpo"><span class="fila-titulo">${ensayo.total - ensayo.leidos} familias sin leer el ensayo</span><span class="fila-sub">Puedes recordárselo con un toque</span></span>${icono("derecha")}</button>` : ""}
-        ${pruebasPend ? h`<button class="fila" type="button" data-accion="verPruebas"><span class="fila-icono ok">${icono("persona_mas")}</span><span class="fila-cuerpo"><span class="fila-titulo">${pruebasPend} ${pruebasPend === 1 ? "clase de prueba pedida" : "clases de prueba pedidas"}</span><span class="fila-sub">Desde la web, sin llamar</span></span>${icono("derecha")}</button>` : ""}
+        ${ensayo && ensayo.total > ensayo.leidos ? h`<button class="fila" type="button" data-ir="aviso-admin/ensayo"><span class="fila-icono aviso">${icono("ojo")}</span><span class="fila-cuerpo"><span class="fila-titulo">${ensayo.total - ensayo.leidos} familias sin leer el ensayo</span><span class="fila-sub">Puedes enviarles un recordatorio</span></span>${icono("derecha")}</button>` : ""}
+        ${pruebasPend ? h`<button class="fila" type="button" data-accion="verPruebas"><span class="fila-icono ok">${icono("persona_mas")}</span><span class="fila-cuerpo"><span class="fila-titulo">${pruebasPend} ${pruebasPend === 1 ? "clase de prueba pedida" : "clases de prueba pedidas"}</span><span class="fila-sub">Pedidas desde la web</span></span>${icono("derecha")}</button>` : ""}
       </div>
     </div>
     <div class="seccion">
@@ -540,7 +540,8 @@ const acciones = {
     app.estado.ausencias.delete(valor);
     app.estado.recuperaciones.delete(valor);
     app.refrescar();
-    app.toast("Hecho: sí va.");
+    const [clave, hijaId] = valor.split("|");
+    app.toast(`${HIJAS.find((x) => x.id === hijaId).nombre} sí va. ${sesionPorClave(clave).profe} ya lo sabe.`);
   },
   recuperar: (valor, _el, app) => {
     const [clave, hijaId, alt] = valor.split("|");

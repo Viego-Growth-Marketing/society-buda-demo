@@ -407,7 +407,7 @@ export function crearApp(config) {
       ${nativo
         ? h`<button class="boton ancho pagar-nativo" type="button" data-accion="confirmarPago">${etiquetaNativo}</button>`
         : h`<button class="boton ancho primario" type="button" data-accion="confirmarPago">Pagar ${euros(p.importe, true)}</button>`}
-      <p class="nota">${icono("candado")}Pago seguro sin salir de la app</p>
+      <p class="nota">${icono("candado")}Pago seguro con Stripe</p>
     </div>`;
   }
 
@@ -444,7 +444,6 @@ export function crearApp(config) {
     cambiarPerfil: () => {
       const roles = Object.entries(config.roles);
       hoja(h`<h2>Cambiar de perfil</h2>
-        <p class="nota">Una misma persona puede tener varios perfiles. Cada uno ve lo suyo.</p>
         <div class="lista mt-16">${roles.map(([id, r]) => h`
           <button class="fila" type="button" data-accion="elegirRol" data-valor="${id}">
             ${avatarRol(r, "span")}

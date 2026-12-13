@@ -74,7 +74,7 @@ export function listaPagos(app, pagos, { limite = 4 } = {}) {
 export function pantallaPagos(app) {
   return h`${barraDetalle("Perfil")}
     <h1 class="titulo-grande">Pagos y justificantes</h1>
-    <p class="subtitulo">Cada pago tiene su justificante. Tócalo para verlo o guardarlo.</p>
+    <p class="subtitulo">Toca un pago para ver su justificante.</p>
     <div class="seccion">${listaPagos(app, app.estado.pagos, { limite: 50 })}</div>`;
 }
 
@@ -257,7 +257,7 @@ export function pantallaAvisosAdmin(app) {
       <h1 class="titulo-grande">Avisos</h1>
       <button class="boton primario pequeno" type="button" data-accion="nuevoAviso">${icono("mas")}Nuevo</button>
     </div>
-    <p class="subtitulo">Sin correos masivos: llegan a la app y sabes quién los ha leído.</p>
+    <p class="subtitulo">Llegan a la app y ves quién los ha leído.</p>
     <div class="seccion">
       <div class="lista">${app.estado.enviados.map((a) => h`
         <button class="fila" type="button" data-ir="aviso-admin/${a.id}">

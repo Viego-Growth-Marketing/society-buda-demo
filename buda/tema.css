@@ -226,14 +226,26 @@
 
 /* Historias del resumen del año, a pantalla completa */
 .app:has(.historia) .tabbar { display: none; }
-.historia { display: flex; flex-direction: column; padding: max(env(safe-area-inset-top), 14px) 22px max(env(safe-area-inset-bottom), 22px); color: #fff; background: #5b6f87; touch-action: manipulation; }
+/* Se abren con un fundido y se cierran encogiendo, sin el deslizamiento de las páginas. */
+.pantalla.entra:has(.historia) { animation: funde 0.25s ease-out both; box-shadow: none; }
+.pantalla.sale:has(.historia) { animation: historia-sale 0.3s ease-in both; box-shadow: none; }
+.pantalla.se-aparta:has(+ .entra .historia), .pantalla.vuelve:has(+ .sale .historia) { animation: none; }
+@keyframes historia-sale { to { opacity: 0; transform: scale(0.94); } }
+.historia { display: flex; flex-direction: column; padding: max(env(safe-area-inset-top), 14px) 22px max(env(safe-area-inset-bottom), 22px); color: #fff; background: #5b6f87; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .historia.crema { background: #f0e4d6; color: #404040; }
 .historia.arena { background: #ba977b; color: #1d1d1b; }
 .historia.gris { background: #404040; color: #f0e4d6; }
-.historia-barras { display: flex; gap: 4px; }
-.historia-barras i { flex: 1; height: 3px; border-radius: 3px; background: currentColor; opacity: 0.3; }
-.historia-barras i.vista { opacity: 1; }
-.historia-cabeza { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.historia-barras { position: relative; z-index: 3; display: flex; gap: 4px; }
+.historia-barras i { position: relative; flex: 1; height: 3px; border-radius: 3px; overflow: hidden; }
+.historia-barras i::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.3; }
+.historia-barras b { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.historia-barras .vista b { transform: none; }
+.historia-barras .actual b { animation: historia-llena 5s linear forwards; }
+.historia.pausada .actual b { animation-play-state: paused; }
+@keyframes historia-llena { to { transform: scaleX(1); } }
+/* Con «reducir movimiento» no pasan solas: se avanza tocando. */
+@media (prefers-reduced-motion: reduce) { .historia-barras .actual b { animation: none !important; transform: none; } }
+.historia-cabeza { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
 .historia-cabeza .marca { width: 22px; height: 26px; background: currentColor; }
 .historia-cabeza button { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: inherit; }
 .historia-cabeza button svg { width: 26px; height: 26px; }
@@ -243,10 +255,9 @@
 .historia-cuerpo .enorme { font-weight: 750; font-size: 120px; line-height: 0.9; letter-spacing: -0.05em; }
 .historia-cuerpo .grande { font-family: "Alata"; font-size: 44px; line-height: 1.02; }
 .historia-cuerpo p { font-size: 19px; line-height: 1.35; max-width: 30ch; }
-.historia-toque { position: absolute; top: 90px; bottom: 120px; width: 40%; border: 0; background: none; }
-.historia-toque.atras { left: 0; }
-.historia-toque.adelante { right: 0; width: 60%; }
-.historia-pie { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.historia-toque { position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 33.4%; border: 0; background: none; }
+.historia-toque.adelante { left: auto; right: 0; width: 66.6%; }
+.historia-pie { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 10px; }
 .historia .boton.claro { background: #fff; color: #3e4e62; }
 .historia.crema .boton.claro, .historia.arena .boton.claro { background: #404040; color: #fff; }
 .resumen-anio { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }

@@ -493,7 +493,7 @@ a.fila:active { background: var(--pulsado); }
 .qr { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 
 /* Historias a pantalla completa */
-.historia { position: absolute; inset: 0; z-index: 50; overflow: hidden; animation: funde 0.25s ease-out both; }
+.historia { position: absolute; inset: 0; z-index: 50; overflow: hidden; }
 
 /* Vacío */
 .vacio { padding: 28px 16px; text-align: center; color: var(--texto-2); }
