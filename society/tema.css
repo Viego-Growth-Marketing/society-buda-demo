@@ -1,0 +1,220 @@
+/* Sóciety Dance Studio: escenario negro, blanco como su logo, letra ancha como sus carteles. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --fondo-exterior: #0e0e0e;
+  --marco: #262626;
+  --fondo: #000;
+  --superficie: rgba(255, 255, 255, 0.08);
+  --superficie-2: rgba(255, 255, 255, 0.13);
+  --pulsado: rgba(255, 255, 255, 0.06);
+  --linea: rgba(255, 255, 255, 0.11);
+  --linea-fuerte: rgba(255, 255, 255, 0.32);
+  --texto: #fff;
+  --texto-2: rgba(255, 255, 255, 0.66);
+  --texto-3: rgba(255, 255, 255, 0.42);
+  --enlace: #fff;
+  --foco: #f2c14e;
+
+  /* Blanco para actuar; el mostaza del cartel de la muestra solo en eventos */
+  --accion: #fff;
+  --accion-texto: #000;
+  --boton-sec-fondo: rgba(255, 255, 255, 0.14);
+  --boton-sec-texto: #fff;
+  --acento-vivo: #f2c14e;
+  /* El cartel usa #CFA038 y crema #FEF6A5 (2,0 : 1). Un punto más hondo para que se lea: 3,0 : 1 en letra grande, 5,3 : 1 en texto oscuro */
+  --mostaza: #b8862a;
+  --crema: #fff8cc;
+  --tinta-cartel: #1f1704;
+
+  --ok: #5fd08a;
+  --ok-suave: rgba(95, 208, 138, 0.16);
+  --ok-toast: #1f8a4c;
+  --sobre-ok: #000;
+  --aviso: #f2c14e;
+  --aviso-suave: rgba(242, 193, 78, 0.16);
+  --error: #ff8577;
+  --error-suave: rgba(255, 133, 119, 0.16);
+
+  /* Esquinas angulosas, como la S del logo */
+  --radio-boton: 4px;
+  --radio-tarjeta: 8px;
+  --radio-chip: 4px;
+  --radio-dia: 6px;
+  --radio-peq: 4px;
+  --radio-campo: 4px;
+  --radio-hoja: 16px;
+  --radio-boton-icono: 4px;
+  --radio-check: 4px;
+
+  --fuente: "Archivo";
+  --fuente-titulos: "Archivo";
+  --ancho-titulos: 125%;
+  --peso-titulos: 800;
+  --espaciado-titulos: -0.02em;
+  --talla-titulo: 30px;
+  --ancho-subtitulos: 115%;
+  --peso-subtitulos: 750;
+  --fuente-cifras: "Archivo";
+  --ancho-cifras: 66%;
+  --peso-cifras: 700;
+
+  --tabbar-fondo: rgba(38, 38, 38, 0.72);
+  --tabbar-borde: rgba(255, 255, 255, 0.16);
+  --tabbar-inactivo: rgba(255, 255, 255, 0.62);
+  --tabbar-activo: #fff;
+  --tabbar-pastilla: rgba(255, 255, 255, 0.14);
+  --tabbar-android-fondo: #161616;
+  --tabbar-android-pastilla: rgba(255, 255, 255, 0.2);
+
+  --hoja-fondo: #1a1a1a;
+  --segmento-activo: rgba(255, 255, 255, 0.2);
+  --avatar-fondo: rgba(255, 255, 255, 0.16);
+  --avatar-texto: #fff;
+  --interruptor-off: rgba(255, 255, 255, 0.22);
+  --interruptor-on: #34c759;
+  --toast-fondo: #fff;
+  --toast-texto: #000;
+  --pagar-fondo: #fff;
+  --pagar-texto: #000;
+
+  --marca-color: #fff;
+  --marca-img: url("../assets/society/monograma.png");
+}
+
+/* Luz de escenario sobre el saludo: el único momento animado al abrir */
+.foco {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 560px;
+  height: 460px;
+  margin-left: -280px;
+  background: radial-gradient(closest-side, rgba(255, 240, 205, 0.2), rgba(255, 240, 205, 0.06) 55%, transparent);
+  pointer-events: none;
+  animation: enciende 1.4s ease-out both;
+}
+
+@keyframes enciende { from { opacity: 0; transform: scale(0.85); } }
+
+.saludo { position: relative; --talla-titulo: 34px; margin-top: 10px; }
+
+/* Clase: hora estrecha y nombre ancho */
+.clase-hora { width: 66px; flex-shrink: 0; font-size: 28px; line-height: 1; }
+.clase-fila .fila-titulo,
+.titulo-ancho { font-stretch: 112%; font-weight: 750; }
+
+.proxima { display: block; width: 100%; padding: 20px; border: 0; text-align: left; color: inherit; }
+.proxima-cuando { display: block; color: var(--texto-2); font-size: 15px; font-weight: 600; }
+.proxima-linea { display: flex; align-items: baseline; gap: 14px; margin-top: 6px; }
+.proxima-hora { font-size: 56px; line-height: 0.9; }
+.proxima-nombre { font-stretch: 125%; font-weight: 800; font-size: 22px; line-height: 1.1; }
+.proxima-quien { display: block; margin-top: 10px; color: var(--texto-2); font-size: 15px; }
+.proxima .estado { margin-top: 12px; }
+
+.despues .fila { min-height: 52px; }
+.despues .clase-hora { font-size: 22px; width: 54px; }
+
+/* Cartel de la muestra, con los colores y la letra de su cartel real */
+.cartel {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 18px 18px 16px;
+  border: 0;
+  border-radius: var(--radio-tarjeta);
+  background: var(--mostaza);
+  color: var(--crema);
+  text-align: left;
+  overflow: hidden;
+}
+
+.cartel-titulo { display: block; font-stretch: 62%; font-weight: 800; font-size: 92px; line-height: 0.82; letter-spacing: -0.01em; }
+.cartel-sub { display: block; margin-top: 8px; font-stretch: 125%; font-weight: 800; font-size: 17px; line-height: 1.1; color: var(--tinta-cartel); }
+.cartel-pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 14px; font-weight: 700; font-size: 14px; color: var(--tinta-cartel); }
+.cartel-pie .estado { background: rgba(0, 0, 0, 0.82); color: var(--crema); }
+
+.cartel.grande { border-radius: 0; margin-top: calc(-1 * max(env(safe-area-inset-top), 12px)); padding: calc(max(env(safe-area-inset-top), 12px) + 64px) 20px 22px; }
+.cartel.grande { container-type: inline-size; }
+.cartel.grande .cartel-titulo { font-size: 28cqi; }
+.cartel.grande .cartel-sub { font-size: 24px; color: var(--crema); }
+.cartel.grande .cartel-fecha { display: flex; align-items: baseline; gap: 14px; margin-top: 18px; color: var(--crema); }
+.cartel.grande .cartel-fecha .cifra { font-size: 64px; line-height: 0.85; }
+.cartel.grande .cartel-fecha span:last-child { font-stretch: 100%; font-weight: 800; font-size: 18px; color: var(--tinta-cartel); }
+
+.contador { display: flex; align-items: center; gap: 4px; }
+.contador .boton-icono { background: var(--superficie-2); }
+.contador output { min-width: 34px; text-align: center; font-size: 22px; }
+
+/* Entradas */
+.entradas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 8px; scrollbar-width: none; }
+.entradas::-webkit-scrollbar { display: none; }
+.entrada {
+  flex: 0 0 86%;
+  scroll-snap-align: center;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  background: #fff;
+  color: #111;
+}
+.entrada-cabeza { padding: 16px 18px; background: var(--mostaza); color: var(--crema); }
+.entrada-cabeza strong { display: block; font-stretch: 62%; font-weight: 800; font-size: 44px; line-height: 0.85; }
+.entrada-cabeza span { display: block; margin-top: 6px; font-stretch: 112%; font-weight: 750; font-size: 14px; color: var(--tinta-cartel); }
+.entrada-qr { padding: 18px 34px 6px; }
+.entrada-pie { display: flex; justify-content: space-between; padding: 10px 18px 16px; font-size: 13px; color: #555; border-top: 1px dashed #ccc; }
+.entrada-pie strong { color: #111; font-variant-numeric: tabular-nums; }
+
+/* Dirección: cifras del día */
+.kpis { display: flex; gap: 10px; overflow-x: auto; padding: 2px 20px; margin: 0 -20px; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+.kpis::-webkit-scrollbar { display: none; }
+.kpi { flex: 0 0 72%; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; border: 0; text-align: left; color: inherit; }
+.kpi .cifra { font-size: 44px; line-height: 0.9; }
+.kpi-pie { color: var(--texto-2); font-size: 14px; }
+
+.ocupacion { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; width: 64px; flex-shrink: 0; }
+.ocupacion .progreso { width: 100%; }
+.ocupacion span { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Dirección: semana de un vistazo */
+.semana { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.semana-dia { display: flex; flex-direction: column; gap: 6px; }
+.semana-dia > small { text-align: center; color: var(--texto-2); font-size: 12px; font-weight: 600; }
+.semana-dia > small strong { display: block; color: var(--texto); font-size: 16px; }
+.bloque {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 64px;
+  padding: 6px 5px;
+  border: 0;
+  border-radius: var(--radio-peq);
+  background: var(--superficie);
+  color: var(--texto);
+  text-align: left;
+  overflow: hidden;
+}
+.bloque i { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.22); }
+.bloque.lleno i { background: var(--acento-vivo); }
+.bloque.lleno { color: #000; }
+.bloque b, .bloque span { position: relative; }
+.bloque b { font-stretch: 66%; font-size: 17px; line-height: 1; }
+.bloque span { font-size: 11px; font-weight: 600; line-height: 1.15; }
+.bloque.especial { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mostaza); color: var(--texto); }
+.leyenda-semana { display: flex; gap: 16px; margin-top: 12px; color: var(--texto-2); font-size: 13px; }
+.leyenda-semana span { display: inline-flex; align-items: center; gap: 6px; }
+.leyenda-semana i { width: 12px; height: 12px; border-radius: 2px; }
+
+.perfil-cabeza { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 8px 20px 0; }
+.perfil-cabeza .titulo-grande { margin: 0; }
+.perfil-cabeza .subtitulo { margin: -6px 0 0; }
+.total-fila .fila-titulo, .total-fila .fila-fin { font-weight: 750; color: var(--texto); font-size: 17px; }

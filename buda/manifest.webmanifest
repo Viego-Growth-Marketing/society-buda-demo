@@ -1,0 +1,14 @@
+{
+  "name": "Buda Club",
+  "short_name": "Buda",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4ece2",
+  "theme_color": "#f4ece2",
+  "icons": [
+    { "src": "../assets/buda/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "../assets/buda/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
